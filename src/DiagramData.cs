@@ -1949,7 +1949,7 @@ namespace RD_AAOW
 		/// <param name="CurrentLines">Список кривых, выделяемых на диаграмме; может быть null</param>
 		/// <returns>Возвращает 0 в случае успеха; -1, если класс не был успешно инициализирован; 
 		/// -2, если входные параметры некорректны</returns>
-		public int DrawAllDiagrams (Graphics DrawField, /*ListBox.SelectedIndexCollection*/int[] CurrentLines)
+		public int DrawAllDiagrams (Graphics DrawField, int[] CurrentLines)
 			{
 			return DrawAllDiagrams (DiagramWidth, DiagramHeight, lineStyles, additionalObjectsStyles, DrawField, CurrentLines);
 			}
@@ -1967,7 +1967,7 @@ namespace RD_AAOW
 		/// <returns>Возвращает 0 в случае успеха; -1, если класс не был успешно инициализирован; 
 		/// -2, если входные параметры некорректны</returns>
 		public int DrawAllDiagrams (uint WidthValue, uint HeightValue, List<DiagramStyle> NewLinesStyles,
-			List<DiagramStyle> NewObjectsStyles, Graphics DrawField, /*ListBox.SelectedIndexCollection*/int[] CurrentLines)
+			List<DiagramStyle> NewObjectsStyles, Graphics DrawField, int[] CurrentLines)
 			{
 			// Контроль значений
 			if ((WidthValue < DiagramStyle.MinImageWidth) || (HeightValue < DiagramStyle.MinImageHeight) ||
@@ -2805,7 +2805,7 @@ namespace RD_AAOW
 		/// -2, если входные параметры некорректны;
 		/// -3, если файл стиля недоступен;
 		/// -4, если файл стиля повреждён</returns>
-		public int LoadStyle (string StyleFileName, /*ListBox.SelectedIndexCollection*/int[] LineNumbers)
+		public int LoadStyle (string StyleFileName, int[] LineNumbers)
 			{
 			return StyleLoadingExecutor (StyleFileName, true, LineNumbers);
 			}
@@ -2850,8 +2850,7 @@ namespace RD_AAOW
 
 		// Метод загружает файл стиля и применяет его к имеющимся кривым (Update = true)
 		// или добавляет новые кривые (Update = false)
-		private int StyleLoadingExecutor (string StyleFileName, bool Update,
-			/*ListBox.SelectedIndexCollection*/int[] LineNumbers)
+		private int StyleLoadingExecutor (string StyleFileName, bool Update, int[] LineNumbers)
 			{
 			// Контроль состояния
 			if (initResult != DiagramDataInitResults.Ok)
@@ -3057,7 +3056,7 @@ namespace RD_AAOW
 		/// <returns>Возвращает 0 в случае успеха; -1, если класс не был успешно инициализирован; 
 		/// -2, если входные параметры некорректны;
 		/// -3, если не удалось записать файл стиля</returns>
-		public int SaveStyle (string StyleFileName, /*ListBox.SelectedIndexCollection*/int[] LineNumbers)
+		public int SaveStyle (string StyleFileName, int[] LineNumbers)
 			{
 			// Контроль состояния
 			if (initResult != DiagramDataInitResults.Ok)

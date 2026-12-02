@@ -23,12 +23,6 @@ namespace RD_AAOW
 		// Основное поле отрисовки программы
 		private Graphics drawField;
 
-		/*// Текущий список выбранных кривых
-		private List<int> selectedInidces = [];*/
-
-		/*// Состояние загрузки списка выбранных кривых
-		private bool selecting = false;*/
-
 		// Промежуточные координаты указателя мыши
 		private int oldMouseX, oldMouseY;
 
@@ -178,39 +172,16 @@ namespace RD_AAOW
 			// Контроль результата
 			if (dd.InitResult == DiagramDataInitResults.Ok)
 				{
-				/*for (int i = 0; i < dd.LinesCount; i++)
-					{
-					LineNamesList.Items.Add (dd.GetDataColumnName (dd.GetStyle (i).YColumnNumber) + " @ " +
-						dd.GetDataColumnName (dd.GetStyle (i).XColumnNumber));
-					}
-				for (int i = 0; i < dd.AdditionalObjectsCount; i++)
-					{
-					LineNamesList.Items.Add (dd.GetStyle (i + (int)dd.LinesCount).LineName);
-					}
-				if (LineNamesList.Items.Count != 0)
-					{
-					LineNamesList.SelectedItems.Clear ();
-					LineNamesList.SelectedIndex = 0;
-					}*/
 				for (int i = 0; i < dd.LinesCount; i++)
 					{
 					DiagramStyle ds = dd.GetStyle (i);
-					/*string name = dd.GetDataColumnName (ds.YColumnNumber) +
-						" @ " + dd.GetDataColumnName (ds.XColumnNumber);
-					ToolStripMenuItem item = (ToolStripMenuItem)MList. DropDownItems.Add (name, null,
-						LineNames_ SelectedIndexChanged);
-					item.Check OnClick = true;*/
 					AddObject (dd.GetDataColumnName (ds.YColumnNumber) +
 						" @ " + dd.GetDataColumnName (ds.XColumnNumber));
 					}
+
 				for (int i = 0; i < dd.AdditionalObjectsCount; i++)
-					{
-					/*string name = dd.GetStyle (i + (int)dd.LinesCount).LineName;
-					ToolStripMenuItem item = (ToolStripMenuItem)MList. DropDownItems.Add (name, null,
-						LineNames_S electedIndexChanged);
-					item.Check OnClick = true;*/
 					AddObject (dd.GetStyle (i + (int)dd.LinesCount).LineName);
-					}
+
 				if (MList.DropDownItems.Count > objectsOffset)
 					SelectIndex (0);
 
@@ -361,7 +332,6 @@ namespace RD_AAOW
 		private void MainForm_Click (object sender, EventArgs e)
 			{
 			MainTabControl_Leave (MainTabControl, null);
-			/*LineNamesList_Leave (LineNamesList, null);*/
 			}
 
 		// Активация/деактивация контролов при старте программы/закрытии диаграммы
@@ -374,7 +344,6 @@ namespace RD_AAOW
 
 				MHideShow.Enabled = DeleteColumn.Enabled = MReplaceColumn.Enabled = MDeleteColumn.Enabled =
 
-				/*LineNamesList.Enabled*/
 				MList.Enabled = DrawLine.Enabled =
 				DiagramBox.Enabled = HorScroll.Enabled = VertScroll.Enabled =
 				MLoadStyle.Enabled = MSaveStyle.Enabled = MResetStyle.Enabled = MSaveTemplate.Enabled =
@@ -386,11 +355,9 @@ namespace RD_AAOW
 
 			GetSelectedIndices ();
 
-			/*bool isAnObject = LineNamesList.SelectedIndex >= dd.LinesCount;*/
 			bool isAnObject = (selectedIndex >= dd.LinesCount);
-			DiagramAdditionalObjects objectType = (isAnObject ? dd.GetObjectType ((uint)/*LineNamesList.SelectedIndex*/selectedIndex -
+			DiagramAdditionalObjects objectType = (isAnObject ? dd.GetObjectType ((uint)selectedIndex -
 				dd.LinesCount) : DiagramAdditionalObjects.Text);
-			/*bool hasItems = (LineNamesList.Items.Count != 0);*/
 			bool hasItems = (MList.DropDownItems.Count > objectsOffset);
 
 			// Основные
@@ -485,7 +452,6 @@ namespace RD_AAOW
 			// Перерисовка
 			if (dd != null)		// Предотвращение перерисовки при запуске программы
 				{
-				/*dd.DrawAllDiagrams (drawField, LineNamesList.SelectedIndices);*/
 				dd.DrawAllDiagrams (drawField, GetSelectedIndices ());
 				Image im = (Image)DiagramBox.BackgroundImage.Clone ();
 				drawField.Clear (DiagramStyle.ImageBackColor);
@@ -517,7 +483,6 @@ namespace RD_AAOW
 				MainSelector.Visible = false;
 
 				// Сброс списка
-				/*LineNamesList.SelectedItems.Clear ();*/
 				ClearSelectedIndices ();
 
 				// Поиск подходящих кривых
@@ -536,13 +501,10 @@ namespace RD_AAOW
 						(int)ds.DiagramImageWidth, (int)ds.DiagramImageHeight);
 
 					if (r1.IntersectsWith (r2))
-						/*LineNamesList.SelectedIndices.Add (i);*/
 						SelectIndex (i);
 					}
 
 				// Отображение списка
-				/*LineNamesList_MouseClick (sender, e);
-				LineNamesList.Select ();*/
 				Redraw ();
 				MList.ShowDropDown ();
 				}
@@ -590,7 +552,6 @@ namespace RD_AAOW
 			{
 			// Потеря фокуса
 			MainTabControl_Leave (MainTabControl, null);
-			/*LineNamesList_Leave (LineNamesList, null);*/
 
 			if (e.Button == MouseButtons.Middle)
 				selectionMode = true;
@@ -825,7 +786,6 @@ namespace RD_AAOW
 				}
 
 			// Сброс списка кривых
-			/*LineNamesList.Items.Clear ();*/
 			ClearObjects ();
 
 			// Загрузка
@@ -841,31 +801,14 @@ namespace RD_AAOW
 					{
 					for (int i = 0; i < dd.LinesCount; i++)
 						{
-						/*LineNamesList.Items.Add (dd.GetDataColumnName (dd.GetStyle (i).YColumnNumber) + " @ " +
-							dd.GetDataColumnName (dd.GetStyle (i).XColumnNumber));*/
 						DiagramStyle ds = dd.GetStyle (i);
-						/*string name = dd.GetDataColumnName (ds.YColumnNumber) + " @ " +
-							dd.GetDataColumnName (ds.XColumnNumber);
-						ToolStripMenuItem item = (ToolStripMenuItem)MList. DropDownItems.Add (name, null,
-							LineNames_ SelectedIndexChanged);
-						item.Check OnClick = true;*/
 						AddObject (dd.GetDataColumnName (ds.YColumnNumber) + " @ " +
 							dd.GetDataColumnName (ds.XColumnNumber));
 						}
+
 					for (int i = 0; i < dd.AdditionalObjectsCount; i++)
-						{
-						/*LineNamesList.Items.Add (dd.GetStyle (i + (int)dd.LinesCount).LineName);
-						string name = dd.GetStyle (i + (int)dd.LinesCount).LineName;
-						ToolStripMenuItem item = (ToolStripMenuItem)MList. DropDownItems.Add (name, null,
-							LineNames_ SelectedIndexChanged);
-						item.Check OnClick = true;*/
 						AddObject (dd.GetStyle (i + (int)dd.LinesCount).LineName);
-						}
-					/*if (LineNamesList.Items.Count != 0)
-						{
-						LineNamesList.SelectedItems.Clear ();
-						LineNamesList.SelectedIndex = 0;
-						}*/
+
 					if (MList.DropDownItems.Count > objectsOffset)
 						SelectIndex (0);
 					}
@@ -920,19 +863,10 @@ namespace RD_AAOW
 					}
 
 				// Обновление списка названий кривых
-				/*LineNamesList.Items.Add (dd.GetDataColumnName (cad.YColumnNumber[i]) + " @ " +
-					dd.GetDataColumnName (cad.XColumnNumber[i]));*/
-				/*string name = dd.GetDataColumnName (cad.YColumnNumber[i]) + " @ " +
-					dd.GetDataColumnName (cad.XColumnNumber[i]);
-				ToolStripMenuItem item = (ToolStripMenuItem)MList. DropDownItems.Add (name, null,
-					LineNames_ SelectedIndexChanged);
-				item.Check OnClick = true;*/
 				AddObject (dd.GetDataColumnName (cad.YColumnNumber[i]) + " @ " +
 					dd.GetDataColumnName (cad.XColumnNumber[i]));
 
-				/*LineNamesList.SelectedItems.Clear ();*/
 				ClearSelectedIndices ();
-				/*LineNamesList.SelectedIndex = LineNamesList.Items.Count - 1;*/
 				SelectIndex (MList.DropDownItems.Count - 1 - objectsOffset);
 
 				// Установка параметров
@@ -1016,7 +950,6 @@ namespace RD_AAOW
 				throw new Exception (RDLocale.GetText ("ExceptionMessage") + " (2)");
 
 			// Сброс списка кривых
-			/*LineNamesList.Items.Clear ();*/
 			ClearObjects ();
 
 			// Включение заблокированных контролов
@@ -1047,7 +980,6 @@ namespace RD_AAOW
 				return;
 
 			dd = new DiagramData ("", DataInputTypes.Unknown, 0);
-			/*LineNamesList.Items.Clear ();*/
 			ClearObjects ();
 			ChangeControlsState (false);
 			Redraw ();
@@ -1083,7 +1015,6 @@ namespace RD_AAOW
 			dd = new DiagramData (ConfigAccessor.ExpectedColumnsCount, ConfigAccessor.SkippedLinesCount);
 
 			// Сброс списка кривых
-			/*LineNamesList.Items.Clear ();*/
 			ClearObjects ();
 
 			// Включение заблокированных контролов
@@ -1141,7 +1072,6 @@ namespace RD_AAOW
 				throw new Exception (RDLocale.GetText ("ExceptionMessage") + " (3)");
 
 			// Сброс списка кривых
-			/*LineNamesList.Items.Clear ();*/
 			ClearObjects ();
 
 			// Включение заблокированных контролов
@@ -1193,7 +1123,6 @@ namespace RD_AAOW
 				// Применение к выделенным кривым
 				case RDMessageButtons.ButtonOne:
 					// Контроль
-					/*if (LineNamesList.SelectedIndices.Count == 0)*/
 					if (selectedIndices.Count < 1)
 						{
 						RDInterface.LocalizedMessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
@@ -1202,7 +1131,7 @@ namespace RD_AAOW
 						}
 
 					// Загрузка
-					if (dd.LoadStyle (LoadStyleDialog.FileName, /*LineNamesList.SelectedIndices*/GetSelectedIndices () ) < 0)
+					if (dd.LoadStyle (LoadStyleDialog.FileName, GetSelectedIndices () ) < 0)
 						{
 						RDInterface.LocalizedMessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
 							"BrokenStyleError");
@@ -1222,15 +1151,11 @@ namespace RD_AAOW
 					// Обновление списка названий кривых (файл стиля заведомо непустой)
 					for (int i = oldLinesCount; i < dd.LinesCount; i++)
 						{
-						/*LineNamesList.Items.Insert (i, dd.GetDataColumnName (dd.GetStyle (i).YColumnNumber) + " @ " +
-							dd.GetDataColumnName (dd.GetStyle (i).XColumnNumber));*/
 						InsertObject (i, dd.GetDataColumnName (dd.GetStyle (i).YColumnNumber) + " @ " +
 							dd.GetDataColumnName (dd.GetStyle (i).XColumnNumber));
 						}
 
-					/*LineNamesList.SelectedItems.Clear ();*/
 					ClearSelectedIndices ();
-					/*LineNamesList.SelectedIndex = (int)dd.LinesCount - 1;*/
 					SelectIndex ((int)dd.LinesCount - 1);
 
 					break;
@@ -1241,14 +1166,13 @@ namespace RD_AAOW
 				}
 
 			// Перерисовка
-			LineNames_SelectedIndexChanged (/*LineNamesList*/ null, null);
+			LineNames_SelectedIndexChanged (null, null);
 			}
 
 		// Сохранение стиля в файл
 		private void MSaveStyle_Click (object sender, EventArgs e)
 			{
 			// Контроль
-			/*if (LineNamesList.SelectedIndices.Count == 0)*/
 			if (selectedIndices.Count < 1)
 				{
 				RDInterface.LocalizedMessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
@@ -1272,7 +1196,6 @@ namespace RD_AAOW
 		private void MResetStyle_Click (object sender, EventArgs e)
 			{
 			// Контроль
-			/*if (LineNamesList.SelectedIndices.Count == 0)*/
 			if (selectedIndices.Count < 1)
 				{
 				RDInterface.LocalizedMessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
@@ -1289,7 +1212,7 @@ namespace RD_AAOW
 					dd.ResetStyle ((uint)selectedIndices[i]);
 
 				// Перерисовка
-				LineNames_SelectedIndexChanged (/*LineNamesList*/null, null);
+				LineNames_SelectedIndexChanged (null, null);
 				}
 			}
 
@@ -1379,7 +1302,6 @@ namespace RD_AAOW
 			if (!dde.Cancelled)
 				{
 				// Сброс списка кривых
-				/*LineNamesList.Items.Clear ();*/
 				ClearObjects ();
 
 				// Загрузка данных
@@ -1391,8 +1313,6 @@ namespace RD_AAOW
 					dd.AddDiagram (linesStyles[i].XColumnNumber, linesStyles[i].YColumnNumber);
 					dd.LoadStyle (i, linesStyles[i]);
 
-					/*LineNamesList.Items.Add (dd.GetDataColumnName (linesStyles[i].YColumnNumber) + " @ " +
-						dd.GetDataColumnName (linesStyles[i].XColumnNumber));*/
 					AddObject (dd.GetDataColumnName (linesStyles[i].YColumnNumber) + " @ " +
 						dd.GetDataColumnName (linesStyles[i].XColumnNumber));
 					}
@@ -1401,16 +1321,12 @@ namespace RD_AAOW
 					dd.AddObject (objectsTypes[i]);
 					dd.LoadStyle (i + (int)dd.LinesCount, objectsStyles[i]);
 
-					/*LineNamesList.Items.Add (objectsStyles[i].LineName);*/
 					AddObject (objectsStyles[i].LineName);
 					}
 
 				// Обновление состояния
-				/*if (LineNamesList.Items.Count != 0)*/
 				if (MList.DropDownItems.Count > objectsOffset)
 					{
-					/*LineNamesList.SelectedItems.Clear ();
-					LineNamesList.SelectedIndex = LineNamesList.Items.Count - 1;*/
 					SelectIndex (MList.DropDownItems.Count - 1 - objectsOffset);
 
 					// Перерисовка
@@ -1488,23 +1404,15 @@ namespace RD_AAOW
 				// Обновление списка названий кривых
 				if (cad.IsNewObjectADiagram)
 					{
-					/*LineNamesList.Items.Insert ((int)dd.LinesCount - 1, dd.GetDataColumnName (cad.YColumnNumber) +
-						" @ " + dd.GetDataColumnName (cad.XColumnNumber));*/
 					InsertObject ((int)dd.LinesCount - 1, dd.GetDataColumnName (cad.YColumnNumber) +
 						" @ " + dd.GetDataColumnName (cad.XColumnNumber));
-					/*LineNamesList.SelectedItems.Clear ();*/
 					ClearSelectedIndices ();
-					/*LineNamesList.SelectedIndex = (int)dd.LinesCount - 1;*/
 					SelectIndex ((int)dd.LinesCount - 1);
 					}
 				else
 					{
-					/*LineNamesList.Items.Add (dd.GetStyle ((int)dd.LinesCount +
-						(int)dd.AdditionalObjectsCount - 1).LineName);*/
 					AddObject (dd.GetStyle ((int)dd.LinesCount + (int)dd.AdditionalObjectsCount - 1).LineName);
-					/*LineNamesList.SelectedItems.Clear ();*/
 					ClearSelectedIndices ();
-					/*LineNamesList.SelectedIndex = LineNamesList.Items.Count - 1;*/
 					SelectIndex (MList.DropDownItems.Count - 1 - objectsOffset);
 					}
 
@@ -1518,7 +1426,6 @@ namespace RD_AAOW
 		private void DeleteColumn_Click (object sender, EventArgs e)
 			{
 			// Контроль
-			/*if (LineNamesList.SelectedIndices.Count == 0)*/
 			if (selectedIndices.Count < 1)
 				{
 				RDInterface.LocalizedMessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
@@ -1574,13 +1481,6 @@ namespace RD_AAOW
 			// Перерисовка
 			GetSelectedIndices ();
 			Redraw ();
-
-			/*// Блокировка кнопки удаления, если необходимо
-			if (LineNamesList.Items.Count != 0)
-				{
-				LineNamesList.SelectedItems.Clear ();
-				LineNamesList.SelectedIndex = 0;
-				}*/
 			}
 
 		// Метод добавляет кривую на диаграмму
@@ -1614,15 +1514,10 @@ namespace RD_AAOW
 						}
 
 					// Обновление списка названий кривых
-					/*LineNamesList.Items.Insert ((int)dd.LinesCount - 1,
-						dd.GetDataColumnName (cac.YColumnNumber[i]) + " @ " +
-						dd.GetDataColumnName (cac.XColumnNumber[i]));*/
 					InsertObject ((int)dd.LinesCount - 1,
 						dd.GetDataColumnName (cac.YColumnNumber[i]) + " @ " +
 						dd.GetDataColumnName (cac.XColumnNumber[i]));
-					/*LineNamesList.SelectedItems.Clear ();*/
 					ClearSelectedIndices ();
-					/*LineNamesList.SelectedIndex = (int)dd.LinesCount - 1;*/
 					SelectIndex ((int)dd.LinesCount - 1);
 
 					// Установка параметров
@@ -1655,7 +1550,6 @@ namespace RD_AAOW
 				MList.ShowDropDown ();
 
 			// Отмена операции, если поле для настройки не выбрано
-			/*if (LineNamesList.SelectedIndices.Count == 0)*/
 			GetSelectedIndices ();
 			if (selectedIndex < 0)
 				{
@@ -1752,17 +1646,8 @@ namespace RD_AAOW
 			// Возврат состояния
 			loading = false;
 
-			/*if (!selecting)
-				{
-				// Сохранение индексов выбранных кривых
-				selectedInidces.Clear ();
-				for (int i = 0; i < LineNamesList. SelectedIndices.Count; i++)
-					selectedInidces.Add (LineNamesList.SelectedIndices[i]);
-				GetSelectedIndices ();*/
-
 			// Перерисовка (необходима для отображения выделения кривых)
 			Redraw ();
-			/*}*/
 			}
 
 		// Совмещение кривых
@@ -1860,14 +1745,13 @@ namespace RD_AAOW
 				}
 
 			// Перерисовка
-			LineNames_SelectedIndexChanged (/*LineNamesList*/null, null);
+			LineNames_SelectedIndexChanged (null, null);
 			}
 
 		// Замена данных кривой
 		private void ReplaceColumn_Click (object sender, EventArgs e)
 			{
 			// Контроль
-			/*if ((LineNamesList.SelectedIndices.Count == 0) || (LineNamesList.SelectedIndex >= dd.LinesCount))*/
 			if ((selectedIndices.Count == 0) || (selectedIndex >= dd.LinesCount))
 				{
 				RDInterface.LocalizedMessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
@@ -1888,7 +1772,6 @@ namespace RD_AAOW
 					}
 
 				// Обновление списка названий кривых
-				/*LineNamesList.Items[LineNamesList.SelectedIndex]*/
 				MList.DropDownItems[objectsOffset + selectedIndex].Text = dd.GetDataColumnName (cad.YColumnNumber) +
 					" @ " + dd.GetDataColumnName (cad.XColumnNumber);
 
@@ -2112,8 +1995,8 @@ namespace RD_AAOW
 		private void ImageHeight_ValueChanged (object sender, EventArgs e)
 			{
 			// Установка новых ограничений
-			OxTextOffset.Maximum = ImageHeight.Value * (decimal)(DiagramStyle.MaxOxTextMargin);
-			LineNameTopOffset.Maximum = ImageHeight.Value * (decimal)(DiagramStyle.MaxLineNameTopMargin);
+			OxTextOffset.Maximum = ImageHeight.Value * Convert.ToDecimal (DiagramStyle.MaxOxTextMargin);
+			LineNameTopOffset.Maximum = ImageHeight.Value * Convert.ToDecimal (DiagramStyle.MaxLineNameTopMargin);
 
 			UpdateDiagramParameters ((Control)sender);
 			}
@@ -2121,9 +2004,6 @@ namespace RD_AAOW
 		private void MergeRanges_Click (object sender, EventArgs e)
 			{
 			// Сохранение списка обрабатываемых индексов
-			/*List<int> ind ices = [];
-			for (int i = 0; i < LineNamesList. SelectedIndices.Count; i++)
-				ind ices.Add (LineNamesList.SelectedIndices[i]);*/
 			int[] indices = GetSelectedIndices ();
 
 			if (indices.Length < 2)
@@ -2154,9 +2034,7 @@ namespace RD_AAOW
 					continue;
 
 				// Выбор кривой
-				/*LineNamesList.SelectedIndices.Clear ();*/
 				ClearSelectedIndices ();
-				/*LineNamesList.SelectedIndices.Add (indices[i]);*/
 				SelectIndex (indices[i]);
 
 				MinX.Value = (decimal)ranges[0];
@@ -2164,9 +2042,6 @@ namespace RD_AAOW
 				MinY.Value = (decimal)ranges[2];
 				MaxY.Value = (decimal)ranges[3];
 				}
-
-			/*// Завершено
-			indi ces.Clear ();*/
 			}
 
 		private void AlignAsRow_Click (object sender, EventArgs e)
@@ -2189,13 +2064,9 @@ namespace RD_AAOW
 			AlignLines (3);
 			}
 
-		/*private void AlignLines (bool InRow)*/
 		private void AlignLines (byte Mode)
 			{
 			// Сохранение списка обрабатываемых индексов
-			/*List<int> ind ices = [];
-			for (int i = 0; i < LineNamesList. SelectedIndices.Count; i++)
-				indi ces.Add (LineNamesList.SelectedIndices[i]);*/
 			int[] indices = GetSelectedIndices ();
 
 			// Обработка
@@ -2205,13 +2076,10 @@ namespace RD_AAOW
 			for (int i = 1; i < indices.Length; i++)
 				{
 				// Выбор кривой
-				/*LineNamesList.SelectedIndices.Clear ();*/
 				ClearSelectedIndices ();
-				/*LineNamesList.SelectedIndices.Add (indices[i]);*/
 				SelectIndex (indices[i]);
 
 				// Установка параметров
-				/*if (InRow)*/
 				switch (Mode)
 					{
 					case 0:
@@ -2228,14 +2096,10 @@ namespace RD_AAOW
 					}
 				}
 
-			/*goto alignEnd;*/
-
 		align23:
 			for (int i = 0; i < indices.Length; i++)
 				{
 				// Выбор кривой
-				/*LineNamesList.SelectedIndices.Clear ();
-				LineNamesList.SelectedIndices.Add (indices[i]);*/
 				ClearSelectedIndices ();
 				SelectIndex (indices[i]);
 
@@ -2255,10 +2119,6 @@ namespace RD_AAOW
 						break;
 					}
 				}
-
-			/*// Завершено
-			alignEnd:
-			indi ces.Clear ();*/
 			}
 
 		private void AutoTextOffset_CheckedChanged (object sender, EventArgs e)
@@ -2321,8 +2181,7 @@ namespace RD_AAOW
 		private int[] GetSelectedIndices ()
 			{
 			selectedIndices.Clear ();
-			/*for (int i = 0; i < LineNamesList.SelectedIndices.Count; i++)
-				selectedIndices.Add (LineNamesList.SelectedIndices[i]);*/
+
 			for (int i = objectsOffset; i < MList.DropDownItems.Count; i++)
 				if (((ToolStripMenuItem)MList.DropDownItems[i]).Checked)
 					selectedIndices.Add (i - objectsOffset);
@@ -2400,18 +2259,12 @@ namespace RD_AAOW
 		// Получение цвета шрифта от линии кривой
 		private void ColorFromCurve (byte Mode)
 			{
-			/*// Сохранение списка обрабатываемых индексов
-			List<int> ind ices = [];
-			for (int i = 0; i < LineNamesList. SelectedIndices.Count; i++)
-				indi ces.Add (LineNamesList.SelectedIndices[i]);*/
 			int[] indices = GetSelectedIndices ();
 
 			// Обработка
 			for (int i = 0; i < indices.Length; i++)
 				{
 				// Выбор кривой
-				/*LineNamesList.SelectedIndices.Clear ();
-				LineNamesList.SelectedIndices.Add (indices[i]);*/
 				ClearSelectedIndices ();
 				SelectIndex (indices[i]);
 
@@ -2557,39 +2410,6 @@ namespace RD_AAOW
 			{
 			MainTabControl.Height = DiagramBox.Top - MainTabControl.Top;
 			}
-
-		/*// Список кривых
-		private void LineNamesList_MouseHover (object sender, EventArgs e)
-			{
-			LineNamesList_MouseClick (null, null);
-			}*/
-
-		/*private void LineNamesList_MouseClick (object sender, MouseEventArgs e)
-			{
-			if (LineNamesList.Height != LineNamesList.ItemHeight * 10 + 4)
-				{
-				LineNamesList.Height = LineNamesList.ItemHeight * 10 + 4;
-
-				// Следующий код позволяет избегать сброса списка выделенных кривых в поле LineNamesList при
-				// щелчке мышью
-				selecting = true;
-
-				if (LineNamesList.Items.Count >= selectedIndices.Count)		// По неизвестной причине последний элемент в selectedIndices
-																			// не удаляется при опустошении LineNamesList.Items
-					{
-					LineNamesList.SelectedIndices.Clear ();
-					for (int i = 0; i < selectedIndices.Count; i++)
-						LineNamesList.SelectedIndices.Add (selectedIndices[i]);
-					}
-
-				selecting = false;
-				}
-			}*/
-
-		/*private void LineNamesList_Leave (object sender, EventArgs e)
-			{
-			LineNamesList.Height = LineNamesList.ItemHeight * 1 + 4;
-			}*/
 
 		#endregion
 		}

@@ -1,5 +1,9 @@
 GraphArray: changes log
 
+Version 7.0.1:
+• Updated the method of retrieving of the release version;
+• Fixed incorrect cast of data types that caused an app crash on GDD opening
+
 Version 7.0:
 • Implemented the completely new method of objects selection in the interface. It now
   uses the window menu with checkable lines for it;
